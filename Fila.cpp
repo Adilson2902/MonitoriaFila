@@ -1,62 +1,35 @@
-#include <iostream>
 #include "Fila.h"
-#include <new>
-using namespace std;
-struct  fila{
-    int NumeroNaFila;
-    fila *prox;
 
-};
+#include <ostream>
 
-void cadastroinicial(fila *&Fila,fila *&primeiro , fila *&ultimo){
-    fila *Novo = new fila ;
-    cout<<" Digite um Novo numero para a fila ";
-    cin >> Novo->NumeroNaFila;
-    Novo->prox = NULL;
-    Fila = Novo;
-
-    primeiro = Novo;
-    ultimo = Novo;
-
+void Fila::enfileirar(int numero) {
+    No* novo = new No{numero, nullptr};
+    if (ultimo) ultimo->proximo = novo;
+    else primeiro = novo;
+    ultimo = novo;
 }
 
-
-
-void Enfileirar(fila *&Fila,fila *&primeiro){
-    fila *Novo = new fila;
-
-
-        cout << " Digite um Novo numero para a fila ";
-        cin >> Novo->NumeroNaFila;
-    Novo->prox = Fila;
-    primeiro = Novo;
-        Fila = Novo;
-
-
-
+bool Fila::desenfileirar(int& numero) {
+    if (!primeiro) return false;
+    No* removido = primeiro;
+    numero = removido->numero;
+    primeiro = removido->proximo;
+    if (!primeiro) ultimo = nullptr;
+    delete removido;
+    return true;
 }
 
-void ExibiaFila(fila *Fila){
-
-    fila *cursor = Fila;
-    cout<<" Fila : ";
- while (cursor != NULL){
-     cout<<" - "<<cursor->NumeroNaFila;
-     cursor = cursor->prox;
- }
-
-
-}
-void desenfileiras(fila *&Fila){
-
-    Fila = Fila->prox;
-
+void Fila::limpar() {
+    int numero;
+    while (desenfileirar(numero)) {}
 }
 
-void esvaziarFila(fila *&Fila,fila *&primeiro){
-    fila *aux = NULL;
-
-    Fila = aux;
-    primeiro = aux;
-    cout<<"\n Fila Esvaziada ! ";
+void Fila::exibir(std::ostream& saida) const {
+    if (!primeiro) saida << "Fila vazia";
+    else {
+        saida << "Fila:";
+        for (const No* atual = primeiro; atual; atual = atual->proximo)
+            saida << ' ' << atual->numero;
+    }
+    saida << '\n';
 }
