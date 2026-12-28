@@ -4,7 +4,7 @@
 int main() {
     Fila fila;
     int opcao, numero;
-    while (std::cout << "1 Adicionar | 2 Remover | 3 Exibir | 4 Limpar | 5 Sair\n> ",
+    while (std::cout << "1 Adicionar | 2 Remover | 3 Exibir | 4 Limpar | 5 Sair | 6 Resumo\n> ",
            std::cin >> opcao) {
         switch (opcao) {
         case 1:
@@ -22,7 +22,15 @@ int main() {
         case 3: fila.exibir(std::cout); break;
         case 4: fila.limpar(); std::cout << "Fila esvaziada\n"; break;
         case 5: return 0;
-        default: std::cerr << "Escolha uma opção entre 1 e 5.\n";
+        case 6: {
+            int inicio, fim;
+            if (fila.extremos(inicio, fim))
+                std::cout << "Total: " << fila.tamanho() << ", primeiro: " << inicio
+                          << ", último: " << fim << '\n';
+            else std::cout << "Fila vazia\n";
+            break;
+        }
+        default: std::cerr << "Escolha uma opção entre 1 e 6.\n";
         }
     }
     if (std::cin.eof()) return 0;

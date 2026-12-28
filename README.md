@@ -2,7 +2,13 @@
 
 **C++ · Estruturas de dados**
 
-O menu permite inserir, listar e retirar elementos de uma fila. As operações recebem referências aos ponteiros, então uma alteração no primeiro nó precisa ficar visível para o chamador.
+O menu permite inserir, listar e retirar elementos de uma fila. A classe Fila administra os nós e mantém os dois extremos.
+
+## Juntar filas e consultar extremos
+
+A opção 6 informa a quantidade e os valores do primeiro e do último nó sem retirar elementos. No código, `fila.anexar(outra)` move todos os nós para o fim de `fila` em O(1). A fila de origem pode ser reutilizada. Anexar uma fila a si mesma não altera os nós.
+
+Use `g++ -std=c++14 teste.cpp Fila.cpp -o teste && ./teste` para verificar as operações.
 
 ## Por onde começar
 

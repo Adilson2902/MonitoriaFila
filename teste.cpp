@@ -22,5 +22,21 @@ int main() {
     fila.limpar();
     fila.enfileirar(42);
     assert(fila.desenfileirar(numero) && numero == 42);
+    Fila outra;
+    int inicio = -1, fim = -1;
+    assert(!outra.extremos(inicio, fim) && inicio == -1 && fim == -1);
+    fila.anexar(outra);
+    assert(fila.tamanho() == 0);
+    outra.enfileirar(7);
+    fila.anexar(outra);
+    assert(outra.tamanho() == 0 && fila.tamanho() == 1);
+    outra.enfileirar(8);
+    outra.enfileirar(9);
+    fila.anexar(outra);
+    fila.anexar(fila);
+    assert(fila.tamanho() == 3 && !outra.extremos(inicio, fim));
+    assert(fila.extremos(inicio, fim) && inicio == 7 && fim == 9);
+    for (int i=7; i<=9; ++i) assert(fila.desenfileirar(numero) && numero == i);
+    assert(fila.tamanho() == 0);
     for (int i = 0; i < 50000; ++i) fila.enfileirar(i);
 }
